@@ -480,14 +480,18 @@
         });
         bounds_group.addLayer(layer_WATEROK_5);
         map.addLayer(layer_WATEROK_5);
-        var overlaysTree = [
+        var baseMaps = [
+            {label: "OpenStreetMap", layer: osm},
+            {label: "Carto Light", layer: carto}
+         ];
+			var overlaysTree = [
             {label: '<img src="legend/WATEROK_5.png" /> WATER OK', layer: layer_WATEROK_5},
             {label: '<img src="legend/ROADOK_4.png" /> ROAD OK', layer: layer_ROADOK_4},
             {label: '<img src="legend/PLACES_3.png" /> PLACES', layer: layer_PLACES_3},
             {label: '<img src="legend/petiteconstruction_2.png" /> petite construction', layer: layer_petiteconstruction_2},
             {label: '<img src="legend/BUILDINGOK_1.png" /> BUILDING OK', layer: layer_BUILDINGOK_1},
             {label: "OpenStreetMap", layer: layer_OpenStreetMap_0, radioGroup: 'bm' },]
-        var lay = L.control.layers.tree(null, overlaysTree,{
+        var lay = L.control.layers.tree(baseMaps, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
             //closedSymbol: '&#8862; &#x1f5c0;',
